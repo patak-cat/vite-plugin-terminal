@@ -229,7 +229,7 @@ function createTerminal() {
   }
 
   function send(type: string, message?: string) {
-    const encodedMessage = message ? `&m=${encodeURI(message)}` : ''
+    const encodedMessage = message ? `&m=${encodeURIComponent(message)}` : ''
     fetch(`${terminalUrl}/__terminal/${type}?t=${Date.now()}&c=${count++}&g=${groupLevel}${encodedMessage}`, { mode: 'no-cors' })
   }
 
